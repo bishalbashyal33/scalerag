@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+langchain
+langgraph
+langchain-groq
+langchain-openai
+pinecone-client
+redis
+pydantic-settings
+unstructured[pdf]
+numpy
+sentence-transformers
+rank_bm25
+python-dotenv
+tiktoken

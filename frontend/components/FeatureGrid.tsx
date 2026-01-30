@@ -1,94 +1,77 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Search, Zap, Shield, Cpu, Database, Layers } from "lucide-react";
 
-const features = [
+const problems = [
     {
-        title: "Hybrid RAG Engine",
-        description: "Seamlessly integrates vector embeddings with traditional keyword search for 99.9% accuracy.",
-        icon: Search,
+        title: "The Performance Trap",
+        description: "Your RAG pipeline worked flawlessly with 10 test documents. It is failing at 10,000. Contextual noise and retrieval drift are invisible until they hit your users.",
     },
     {
-        title: "Agentic Verification",
-        description: "Built-in reasoning loops that cross-verify every response against your source data.",
-        icon: Cpu,
+        title: "The Governance Gap",
+        description: "Do you know if your LLM is currently retrieving internal-only payroll data for unauthorized users? Without identity-aware retrieval, your AI is a liability.",
     },
     {
-        title: "Elastic Knowledge Base",
-        description: "Directly syncs with your data pipelines, scaling from thousands to millions of entries.",
-        icon: Layers,
-    },
-    {
-        title: "Encrypted at Rest",
-        description: "Enterprise-grade isolation and end-to-end encryption for all your sensitive documents.",
-        icon: Shield,
-    },
-    {
-        title: "Semantic Cache",
-        description: "Ultra-fast response times for frequent queries, reducing compute costs by up to 80%.",
-        icon: Database,
-    },
-    {
-        title: "Instant Integration",
-        description: "Deploy in minutes with our high-level SDK or raw API endpoints. Zero friction.",
-        icon: Zap,
-    },
+        title: "The Compliance Risk",
+        description: "Can you prove to your board that your AI isn't hallucinating 15% of its answers? Silent hallucinations are the reason enterprise projects never leave beta.",
+    }
 ];
 
 export default function FeatureGrid() {
     return (
-        <section id="features" className="py-24 bg-black relative overflow-hidden">
-            {/* Subtle glow background */}
-            <div className="glow-accent top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-5 scale-150" />
+        <section id="features" className="section-padding relative overflow-hidden">
+            {/* Subtle Gradient Glow */}
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-green-500/5 blur-[120px] rounded-full pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <div className="mb-16 text-center">
+                <div className="mb-24 text-center max-w-2xl mx-auto">
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
+                        initial={{ opacity: 0, y: 10 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-green-500 font-bold text-xs tracking-widest uppercase mb-4"
+                        className="tag-premium mb-8"
                     >
-                        Capabilities
+                        The Reality of Scaling RAG
                     </motion.div>
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-6"
+                        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                        className="h2-section mb-10 text-white"
                     >
-                        Powering Intelligent Retrieval
+                        The Demo-to-Prod Wall is real
                     </motion.h2>
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ delay: 0.1 }}
-                        className="text-zinc-500 max-w-2xl mx-auto text-lg"
+                        transition={{ delay: 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                        className="text-body text-zinc-300"
                     >
-                        Designed for startups that demand speed and enterprises that require reliability.
+                        Building a RAG demo takes a weekend. Building a production-grade system that
+                        Fortune 500 companies can trust takes ScaleRAG.
                     </motion.p>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                    {features.map((feature, index) => (
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    {problems.map((prob, index) => (
                         <motion.div
                             key={index}
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ duration: 0.5, delay: index * 0.1 }}
-                            className="glass group p-8 border-white/5 hover:border-green-500/20 transition-all duration-500 hover:bg-white/[0.03]"
+                            transition={{ duration: 0.8, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
+                            className="card-premium group"
                         >
-                            <div className="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-500">
-                                <feature.icon className="w-6 h-6 text-green-500" />
-                            </div>
-                            <h3 className="mb-3 text-white font-bold text-xl tracking-tight">
-                                {feature.title}
+                            <span className="text-green-500 font-mono text-xs block mb-8 font-bold opacity-70 group-hover:opacity-100 transition-opacity">
+                                0{index + 1}
+                            </span>
+                            <h3 className="mb-6 text-white font-bold text-2xl tracking-tight">
+                                {prob.title}
                             </h3>
-                            <p className="text-zinc-500 text-sm leading-relaxed">
-                                {feature.description}
+                            <p className="text-zinc-400 text-base leading-relaxed font-medium">
+                                {prob.description}
                             </p>
                         </motion.div>
                     ))}

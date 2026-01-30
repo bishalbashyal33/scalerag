@@ -1,96 +1,102 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { FileText, Database, Globe, MessageSquare, Zap, Share2 } from "lucide-react";
+import { Database, Zap, Share2, Layers, Cpu, Globe } from "lucide-react";
 
-const sources = [
-    { icon: FileText, label: "PDFs & Docs", x: -150, y: -80 },
-    { icon: Database, label: "SQL/NoSQL", x: 150, y: -80 },
-    { icon: Globe, label: "Web Scrapes", x: -150, y: 80 },
-    { icon: Share2, label: "API Streams", x: 150, y: 80 },
+const integrations = [
+    { icon: Database, name: "Pinecone / Weaviate / Milvus" },
+    { icon: Cpu, name: "OpenAI / Claude / Llama 3" },
+    { icon: Layers, name: "LangChain / LlamaIndex" },
+    { icon: Globe, name: "Custom Python/TS Stacks" }
 ];
 
 export default function IntegrationSection() {
     return (
-        <section className="py-40 bg-zinc-950 relative overflow-hidden">
-            <div className="glow-accent top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-10" />
+        <section className="section-padding relative overflow-hidden">
+            {/* Subtle Gradient Glow */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-green-500/[0.03] blur-[120px] rounded-full pointer-events-none" />
 
             <div className="max-w-7xl mx-auto px-6 relative z-10">
-                <div className="flex flex-col lg:flex-row items-center gap-20">
+                <div className="flex flex-col lg:flex-row items-center gap-20 lg:gap-32">
                     <div className="flex-1 text-left">
                         <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            whileInView={{ opacity: 1, scale: 1 }}
+                            initial={{ opacity: 0, y: 10 }}
+                            whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-500/10 border border-green-500/20 text-green-500 text-xs font-bold uppercase tracking-wider mb-6"
+                            className="tag-premium mb-8"
                         >
-                            <Share2 className="w-3 h-3" /> Integrations
+                            <Share2 className="w-3 h-3" /> Technical Compatibility
                         </motion.div>
-                        <h2 className="text-4xl md:text-5xl font-black text-white tracking-tighter mb-8 max-w-md">
-                            Connect Your Entire <span className="text-green-500">Knowledge Stack.</span>
-                        </h2>
-                        <p className="text-zinc-400 text-lg mb-10 max-w-sm leading-relaxed">
-                            ScaleRAG natively supports hundreds of data connectors, automatically indexing your documents as they change.
-                        </p>
+                        <motion.h2
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                            className="h2-section mb-10 text-balance text-white"
+                        >
+                            Built for the messy enterprise reality
+                        </motion.h2>
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.1, duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+                            className="text-body mb-12 text-zinc-300"
+                        >
+                            ScaleRAG doesn't require a pipeline rewrite. We sit passively above your existing
+                            vector databases and LLMs to provide a unified source of truth for your AI's health.
+                        </motion.p>
 
-                        <div className="space-y-4">
-                            {["Real-time synchronization", "Auto-schema detection", "Multi-modal support"].map((item, i) => (
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            {integrations.map((item, i) => (
                                 <motion.div
                                     key={i}
                                     initial={{ opacity: 0, x: -10 }}
                                     whileInView={{ opacity: 1, x: 0 }}
-                                    transition={{ delay: i * 0.1 }}
-                                    className="flex items-center gap-3 text-zinc-300 font-medium"
+                                    transition={{ duration: 0.8, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                                    className="flex items-center gap-4 p-5 rounded-2xl bg-white/5 border border-white/10 text-white shadow-sm hover:bg-white/10 transition-all group"
                                 >
-                                    <div className="w-1.5 h-1.5 rounded-full bg-green-500" />
-                                    {item}
+                                    <div className="p-2.5 rounded-xl bg-white/5 group-hover:bg-green-500/20 transition-colors">
+                                        <item.icon className="w-4 h-4 text-zinc-400 group-hover:text-green-500 transition-colors" />
+                                    </div>
+                                    <span className="text-sm font-bold tracking-tight">{item.name}</span>
                                 </motion.div>
                             ))}
                         </div>
                     </div>
 
-                    <div className="flex-1 relative h-[500px] w-full flex items-center justify-center">
-                        {/* Central Hub */}
-                        <motion.div
-                            animate={{ scale: [1, 1.05, 1] }}
-                            transition={{ duration: 4, repeat: Infinity }}
-                            className="w-32 h-32 rounded-3xl bg-green-500/10 border border-green-500/30 flex items-center justify-center relative z-20 shadow-[0_0_50px_rgba(34,197,94,0.2)]"
-                        >
-                            <div className="w-16 h-16 rounded-2xl bg-green-500 flex items-center justify-center shadow-[0_0_30px_rgba(34,197,94,0.4)]">
-                                <Zap className="w-8 h-8 text-black fill-current" />
+                    <div className="flex-1 relative flex items-center justify-center">
+                        <div className="relative w-full max-w-md aspect-square rounded-[3rem] border border-white/10 bg-black/40 p-12 overflow-hidden shadow-2xl backdrop-blur-sm">
+                            {/* Central Hub */}
+                            <div className="absolute inset-0 flex items-center justify-center">
+                                <motion.div
+                                    animate={{
+                                        boxShadow: ["0 0 20px rgba(34, 197, 94, 0.05)", "0 0 60px rgba(34, 197, 94, 0.15)", "0 0 20px rgba(34, 197, 94, 0.05)"]
+                                    }}
+                                    transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                                    className="w-28 h-28 rounded-[2rem] bg-white/5 border border-green-500/10 flex items-center justify-center relative z-20"
+                                >
+                                    <Zap className="w-10 h-10 text-green-500" />
+                                </motion.div>
                             </div>
 
-                            {/* Scanning Rings */}
-                            <div className="absolute inset-0 rounded-3xl border border-green-500/20 animate-ping opacity-20" />
-                        </motion.div>
+                            {/* Orbiting Elements - Minimalist */}
+                            {[...Array(3)].map((_, i) => (
+                                <motion.div
+                                    key={i}
+                                    animate={{ rotate: 360 }}
+                                    transition={{ duration: 15 + i * 5, repeat: Infinity, ease: "linear" }}
+                                    className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/5"
+                                    style={{ width: `${220 + i * 80}px`, height: `${220 + i * 80}px` }}
+                                >
+                                    <div className="absolute top-0 left-1/2 -translate-x-1/2 w-1.5 h-1.5 rounded-full bg-zinc-400 border border-black" />
+                                </motion.div>
+                            ))}
 
-                        {/* Floating Sources */}
-                        {sources.map((src, i) => (
-                            <motion.div
-                                key={i}
-                                initial={{ opacity: 0, scale: 0 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                transition={{ delay: i * 0.2, type: "spring" }}
-                                style={{ left: `calc(50% + ${src.x}px)`, top: `calc(50% + ${src.y}px)` }}
-                                className="absolute -translate-x-1/2 -translate-y-1/2 w-28 h-28 glass bg-white/[0.02] flex flex-col items-center justify-center gap-2 group cursor-default"
-                            >
-                                <src.icon className="w-8 h-8 text-zinc-400 group-hover:text-green-500 transition-colors" />
-                                <span className="text-[10px] font-bold text-zinc-500 group-hover:text-zinc-200 uppercase tracking-widest">{src.label}</span>
-
-                                {/* Animated Line to Hub */}
-                                <svg className="absolute inset-0 w-full h-full pointer-events-none overflow-visible" style={{ width: 300, height: 300, left: -src.x / 2, top: -src.y / 2 }}>
-                                    <motion.line
-                                        x1={src.x + 150} y1={src.y + 150}
-                                        x2={150} y2={150}
-                                        stroke="rgba(34, 197, 94, 0.2)"
-                                        strokeWidth="1"
-                                        strokeDasharray="4 4"
-                                        animate={{ strokeDashoffset: [0, -20] }}
-                                        transition={{ duration: 2, repeat: Infinity, ease: "linear" }}
-                                    />
-                                </svg>
-                            </motion.div>
-                        ))}
+                            <div className="absolute bottom-10 left-1/2 -translate-x-1/2 text-[10px] font-bold text-zinc-500 uppercase tracking-[0.4em]">
+                                Unified Control Plane
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

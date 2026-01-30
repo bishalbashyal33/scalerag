@@ -2,36 +2,30 @@
 
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
+import NarrativeSection from "@/components/NarrativeSection";
 import FeatureGrid from "@/components/FeatureGrid";
 import ArchitectureSection from "@/components/ArchitectureSection";
+import SDKContractSection from "@/components/SDKContractSection";
+import MetricsSection from "@/components/MetricsSection";
+import HealthReportSection from "@/components/HealthReportSection";
 import IntegrationSection from "@/components/IntegrationSection";
 import PerformanceSection from "@/components/PerformanceSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen selection:bg-green-500/30">
+    <main className="min-h-screen selection:bg-green-500/30 bg-[#020617]">
       <Navbar />
 
-      <div className="bg-background">
-        <Hero />
-      </div>
-
-      <div className="bg-black">
-        <FeatureGrid />
-      </div>
-
-      <div className="bg-background">
-        <ArchitectureSection />
-      </div>
-
-      <div className="bg-zinc-950">
-        <IntegrationSection />
-      </div>
-
-      <div className="bg-black">
-        <PerformanceSection />
-      </div>
+      <Hero />
+      <NarrativeSection />
+      <FeatureGrid />
+      <ArchitectureSection />
+      <SDKContractSection />
+      <MetricsSection />
+      <HealthReportSection />
+      <IntegrationSection />
+      <PerformanceSection />
 
       <Footer />
     </main>
